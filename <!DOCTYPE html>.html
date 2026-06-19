@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Cartões de Notícias</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f0f0;
+    text-align: center;
+}
+
+h1 {
+    margin-top: 20px;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+/* CARD */
+.card {
+    width: 260px;
+    height: 320px;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.card-inner {
+    width: 100%;
+    height: 100%;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+    position: relative;
+}
+
+.card.flipped .card-inner {
+    transform: rotateY(180deg);
+}
+
+/* FRENTE E VERSO */
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    overflow: hidden;
+}
+
+.card-front {
+    background: white;
+}
+
+.card-front img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+}
+
+.card-front h3 {
+    padding: 10px;
+    font-size: 14px;
+}
+
+.card-back {
+    background: #ffffff;
+    transform: rotateY(180deg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Cartões de Verdade ou Fake News</h1>
+
+<div class="container">
+
+    <!-- CARTÃO 1 -->
+    <div class="card" onclick="flipCard(this)">
+        <div class="card-inner">
+            <div class="card-front">
+                <img src="https://images.unsplash.com/photo-1558788353-f76d92427f16" alt="cachorro">
+                <h3>"Cachorros podem falar como humanos"</h3>
+            </div>
+            <div class="card-back">
+                ❌ FALSA: Cachorros não conseguem falar linguagem humana.
+            </div>
+        </div>
+    </div>
+
+    <!-- CARTÃO 2 -->
+    <div class="card" onclick="flipCard(this)">
+        <div class="card-inner">
+            <div class="card-front">
+                <img src="https://images.unsplash.com/photo-1584036561566-baf8f5f1b144" alt="vacina">
+                <h3>"Vacinas ajudam a prevenir doenças"</h3>
+            </div>
+            <div class="card-back">
+                ✅ VERDADEIRA: Vacinas protegem contra vírus e bactérias.
+            </div>
+        </div>
+    </div>
+
+    <!-- CARTÃO 3 -->
+    <div class="card" onclick="flipCard(this)">
+        <div class="card-inner">
+            <div class="card-front">
+                <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470" alt="chuva">
+                <h3>"Choveu açúcar no Brasil"</h3>
+            </div>
+            <div class="card-back">
+                ❌ FALSA: Não existe registro científico desse fenômeno.
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+function flipCard(card) {
+    card.classList.toggle("flipped");
+}
+</script>
+
+</body>
+</html>
